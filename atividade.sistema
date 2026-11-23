@@ -1,0 +1,104 @@
+logado = False
+usuario_logado = ""
+usuarios = []
+
+while True:
+    print("\033c", end="")
+    print("#########################################")
+    print("SISTEMA DE CADASTRO DE USUÁRIOS")
+    print("#########################################")
+
+    if logado == False:
+        print("\n=== LOGIN ===")
+        login = input("Login: ")
+        senha = input("Senha: ")
+
+        if login == "admin" and senha == "123":
+            print("Acesso permitido!")
+            usuario_logado = login
+            logado = True
+            input("Pressione ENTER...")
+        else:
+            print("Login ou senha incorretos!")
+            input("Pressione ENTER...")
+
+    else:
+        print("\n=== MENU PRINCIPAL ===")
+        print("Usuário:", usuario_logado)
+        print("1 - Inserir usuário")
+        print("2 - Pesquisar usuário")
+        print("3 - Remover usuário")
+        print("4 - Listar usuários")
+        print("5 - Logout")
+        print("6 - Encerrar")
+
+        opcao = input("Digite uma opção: ")
+
+        if opcao == "1":
+            nome = input("Nome do novo usuário: ")
+
+            usuarios.append(nome)
+
+            print("Cadastro realizado!")
+            input("ENTER para continuar...")
+
+        elif opcao == "2":
+            pesquisa = input("Digite o nome que deseja procurar: ")
+
+            encontrado = False
+
+            for usuario in usuarios:
+                if usuario == pesquisa:
+                    encontrado = True
+
+            if encontrado == True:
+                print("Usuário encontrado!")
+            else:
+                print("Usuário não encontrado!")
+
+            input("ENTER para continuar...")
+
+        elif opcao == "3":
+            remover = input("Digite o nome que deseja excluir: ")
+
+            lista_atualizada = []
+
+            for usuario in usuarios:
+                if usuario != remover:
+                    lista_atualizada.append(usuario)
+
+            if len(lista_atualizada) < len(usuarios):
+                usuarios = lista_atualizada
+                print("Usuário removido com sucesso!")
+            else:
+                print("Usuário não encontrado!")
+
+            input("ENTER para continuar...")
+
+        elif opcao == "4":
+            print("\n=== USUÁRIOS CADASTRADOS ===")
+
+            if len(usuarios) == 0:
+                print("Não existem usuários cadastrados.")
+            else:
+                contador = 1
+
+                for usuario in usuarios:
+                    print(contador, "-", usuario)
+                    contador = contador + 1
+
+            input("ENTER para continuar...")
+
+        elif opcao == "5":
+            print("Saindo da conta...")
+            usuario_logado = ""
+            logado = False
+            input("ENTER para continuar...")
+
+        elif opcao == "6":
+            print("Sistema encerrado!")
+            break
+
+        else:
+            print("Opção inválida!")
+            input("ENTER para continuar...")
